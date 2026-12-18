@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cod-profit-guard"
+version = "0.1.0"
+description = "True cash-on-delivery profit per shipped order: courier, COD fee, returns and ad cost included."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abu Samet Ibna Haque" }]
+keywords = ["cod", "f-commerce", "bangladesh", "ecommerce", "pricing", "unit-economics"]
+dependencies = []
+
+[project.scripts]
+cod-profit-guard = "cod_profit_guard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cod_profit_guard*"]
