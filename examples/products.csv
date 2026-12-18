@@ -1,0 +1,4 @@
+name,selling_price,product_cost,courier_delivery_cost,packaging_cost,delivery_charge_customer,cod_fee_percent,return_rate_percent,ad_cost_per_shipped_order
+Fictional Cotton Tee,1200,600,130,30,130,1,15,80
+Fictional Ceramic Mug,650,300,70,20,70,0,10,40
+Fictional Sneakers,2450,1500,130,50,130,1,22,180
