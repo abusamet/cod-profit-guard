@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile check
+        run: python -m compileall -q cod_profit_guard tests
+      - name: Install test dependency
+        run: pip install pytest
+      - name: Run tests
+        run: python -m pytest -q
+      - name: CLI smoke test
+        run: >
+          python -m cod_profit_guard analyze --price 1200 --cost 600
+          --courier 130 --packaging 30 --delivery-charge 130
+          --return-rate 15 --ad-cost 80 --format json
